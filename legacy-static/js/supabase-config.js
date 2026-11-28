@@ -14,13 +14,13 @@ let supabaseClient = null;
 
 function initSupabase() {
     if (typeof supabase === 'undefined') {
-        console.error('❌ Supabase SDK non chargé! Vérifie que la CDN est dans le HTML');
+        console.error('[ERR] Supabase SDK non chargé! Vérifie que la CDN est dans le HTML');
         return false;
     }
 
     const { createClient } = supabase;
     supabaseClient = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-    console.log('✅ Supabase Client initialisé');
+    console.log('[OK] Supabase Client initialisé');
     return true;
 }
 
@@ -52,7 +52,7 @@ async function supabaseCreateProject(project) {
             .select();
 
         if (error) throw error;
-        console.log('✅ Projet créé:', data);
+        console.log('[OK] Projet créé:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur création projet:', error.message);
@@ -69,7 +69,7 @@ async function supabaseUpdateProject(id, updates) {
             .select();
 
         if (error) throw error;
-        console.log('✅ Projet mis à jour:', data);
+        console.log('[OK] Projet mis à jour:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur update projet:', error.message);
@@ -85,7 +85,7 @@ async function supabaseDeleteProject(id) {
             .eq('id', id);
 
         if (error) throw error;
-        console.log('✅ Projet supprimé');
+        console.log('[OK] Projet supprimé');
         return true;
     } catch (error) {
         console.error('Erreur suppression projet:', error.message);
@@ -121,7 +121,7 @@ async function supabaseCreateCertification(cert) {
             .select();
 
         if (error) throw error;
-        console.log('✅ Certification créée:', data);
+        console.log('[OK] Certification créée:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur création certification:', error.message);
@@ -138,7 +138,7 @@ async function supabaseUpdateCertification(id, updates) {
             .select();
 
         if (error) throw error;
-        console.log('✅ Certification mise à jour:', data);
+        console.log('[OK] Certification mise à jour:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur update certification:', error.message);
@@ -154,7 +154,7 @@ async function supabaseDeleteCertification(id) {
             .eq('id', id);
 
         if (error) throw error;
-        console.log('✅ Certification supprimée');
+        console.log('[OK] Certification supprimée');
         return true;
     } catch (error) {
         console.error('Erreur suppression certification:', error.message);
@@ -190,7 +190,7 @@ async function supabaseCreateEducation(edu) {
             .select();
 
         if (error) throw error;
-        console.log('✅ Éducation créée:', data);
+        console.log('[OK] Éducation créée:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur création éducation:', error.message);
@@ -207,7 +207,7 @@ async function supabaseUpdateEducation(id, updates) {
             .select();
 
         if (error) throw error;
-        console.log('✅ Éducation mise à jour:', data);
+        console.log('[OK] Éducation mise à jour:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur update éducation:', error.message);
@@ -223,7 +223,7 @@ async function supabaseDeleteEducation(id) {
             .eq('id', id);
 
         if (error) throw error;
-        console.log('✅ Éducation supprimée');
+        console.log('[OK] Éducation supprimée');
         return true;
     } catch (error) {
         console.error('Erreur suppression éducation:', error.message);
@@ -258,7 +258,7 @@ async function supabaseCreateCV(cv) {
             .select();
 
         if (error) throw error;
-        console.log('✅ CV créé:', data);
+        console.log('[OK] CV créé:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur création CV:', error.message);
@@ -275,7 +275,7 @@ async function supabaseUpdateCV(id, updates) {
             .select();
 
         if (error) throw error;
-        console.log('✅ CV mis à jour:', data);
+        console.log('[OK] CV mis à jour:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur update CV:', error.message);
@@ -291,7 +291,7 @@ async function supabaseDeleteCV(id) {
             .eq('id', id);
 
         if (error) throw error;
-        console.log('✅ CV supprimé');
+        console.log('[OK] CV supprimé');
         return true;
     } catch (error) {
         console.error('Erreur suppression CV:', error.message);
@@ -344,7 +344,7 @@ async function supabaseCreateTestimonial(testimonial) {
             .select();
 
         if (error) throw error;
-        console.log('✅ Testimonial créé:', data);
+        console.log('[OK] Testimonial créé:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur création testimonial:', error.message);
@@ -361,7 +361,7 @@ async function supabaseUpdateTestimonial(id, updates) {
             .select();
 
         if (error) throw error;
-        console.log('✅ Testimonial mis à jour:', data);
+        console.log('[OK] Testimonial mis à jour:', data);
         return data[0];
     } catch (error) {
         console.error('Erreur update testimonial:', error.message);
@@ -385,7 +385,7 @@ async function supabaseDeleteTestimonial(id) {
             .eq('id', id);
 
         if (error) throw error;
-        console.log('✅ Testimonial supprimé');
+        console.log('[OK] Testimonial supprimé');
         return true;
     } catch (error) {
         console.error('Erreur suppression testimonial:', error.message);
@@ -447,7 +447,7 @@ async function supabaseUpdateAnalytics(updates) {
  */
 
 async function syncLocalStorageToSupabase() {
-    console.log('🔄 Synchronisation localStorage → Supabase...\n');
+    console.log('[SYNC] Synchronisation localStorage → Supabase...\n');
 
     try {
         // Migrate Projects
@@ -455,40 +455,40 @@ async function syncLocalStorageToSupabase() {
         for (const project of projects) {
             await supabaseCreateProject(project);
         }
-        console.log(`✅ ${projects.length} projects migrés`);
+        console.log(`[OK] ${projects.length} projects migrés`);
 
         // Migrate Certifications
         const certifications = JSON.parse(localStorage.getItem('certifications') || '[]');
         for (const cert of certifications) {
             await supabaseCreateCertification(cert);
         }
-        console.log(`✅ ${certifications.length} certifications migrées`);
+        console.log(`[OK] ${certifications.length} certifications migrées`);
 
         // Migrate Education
         const education = JSON.parse(localStorage.getItem('education') || '[]');
         for (const edu of education) {
             await supabaseCreateEducation(edu);
         }
-        console.log(`✅ ${education.length} éducations migrées`);
+        console.log(`[OK] ${education.length} éducations migrées`);
 
         // Migrate CVs
         const cvs = JSON.parse(localStorage.getItem('cvs') || '[]');
         for (const cv of cvs) {
             await supabaseCreateCV(cv);
         }
-        console.log(`✅ ${cvs.length} CVs migrés`);
+        console.log(`[OK] ${cvs.length} CVs migrés`);
 
         // Migrate Testimonials
         const testimonials = JSON.parse(localStorage.getItem('testimonials') || '[]');
         for (const testimonial of testimonials) {
             await supabaseCreateTestimonial(testimonial);
         }
-        console.log(`✅ ${testimonials.length} testimonials migrés\n`);
+        console.log(`[OK] ${testimonials.length} testimonials migrés\n`);
 
-        console.log('✅ Synchronisation complète!');
+        console.log('[OK] Synchronisation complète!');
         return true;
     } catch (error) {
-        console.error('❌ Erreur synchronisation:', error.message);
+        console.error('[ERR] Erreur synchronisation:', error.message);
         return false;
     }
 }
@@ -540,4 +540,4 @@ window.supabaseAPI = {
     }
 };
 
-console.log('✅ Supabase API Loaded');
+console.log('[OK] Supabase API Loaded');

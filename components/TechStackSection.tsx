@@ -2,87 +2,57 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { techStack } from '@/lib/data';
-import { Card, SectionTitle, GradientText } from './UI';
+import { Card, EditorialTag, SectionTitle } from './UI';
+import { usePortfolio } from '@/lib/portfolio-store';
 
 export const TechStackSection: React.FC = () => {
-  const categories = {
-    blockchain: 'Blockchain',
-    language: 'Languages',
-    frontend: 'Frontend',
-    backend: 'Backend',
-    web3: 'Web3 & Wallets',
-    database: 'Databases',
-    tools: 'Tools & DevOps',
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.5 },
-    },
-  };
+  const { locale, skillCategories } = usePortfolio();
 
   return (
-    <section id="tech-stack" className="py-20 relative">
-      <div className="container mx-auto px-4">
+    <section id="tech-stack" className="py-12">
+      <div className="max-w-[1296px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          title="Tech Stack"
-          subtitle="Technologies I work with to build the future"
+          index={locale === 'fr' ? '03 / COMPÉTENCES' : '03 / SKILLS & STACK'}
+          title={
+            locale === 'fr'
+              ? 'Une expertise transversale.'
+              : 'Cross-functional engineering expertise.'
+          }
+          subtitle={
+            locale === 'fr'
+              ? 'Des smart contracts à l’interface utilisateur et à la gestion des données.'
+              : 'From smart contracts to user interfaces and data pipelines.'
+          }
         />
 
-        {Object.entries(categories).map((category) => (
-          <motion.div key={category[0]} className="mb-12">
-            <motion.h3
-              className="text-2xl font-bold text-neo-accent mb-6 flex items-center gap-2"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="text-neo-accent-light">→</span>
-              {category[1]}
-            </motion.h3>
-
+        <div className="grid md:grid-cols-3 gap-6">
+          {skillCategories.map((cat, index) => (
             <motion.div
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
+              key={cat.id}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: index * 0.08 }}
             >
-              {techStack
-                .filter((tech) => tech.category === category[0])
-                .map((tech) => (
-                  <motion.div key={tech.name} variants={itemVariants}>
-                    <Card variant="glass" className="h-full">
-                      <motion.div
-                        className="flex flex-col items-center justify-center text-center h-full"
-                        whileHover={{
-                          scale: 1.05,
-                          boxShadow: '0 0 20px rgba(0, 217, 255, 0.3)',
-                        }}
-                      >
-                        <div className="text-4xl mb-3">{tech.icon}</div>
-                        <p className="font-semibold text-neo-accent-light">{tech.name}</p>
-                      </motion.div>
-                    </Card>
-                  </motion.div>
-                ))}
+              <Card className="h-full min-h-[165px] flex flex-col justify-between">
+                <div>
+                  <h3 className="text-[16px] font-bold text-editorial-ink dark:text-editorial-bg mb-2">
+                    {locale === 'fr' ? cat.titleFr : cat.titleEn}
+                  </h3>
+                  <p className="text-[12px] text-editorial-muted dark:text-editorial-muted-dark leading-relaxed">
+                    {locale === 'fr' ? cat.descriptionFr : cat.descriptionEn}
+                  </p>
+                </div>
+
+                <div className="pt-4 flex flex-wrap gap-1.5">
+                  {cat.tags.map((tech) => (
+                    <EditorialTag key={tech}>{tech}</EditorialTag>
+                  ))}
+                </div>
+              </Card>
             </motion.div>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

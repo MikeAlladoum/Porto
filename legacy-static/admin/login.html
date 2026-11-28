@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA. / STUDIO — Espace administrateur | Mike Alladoum</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============ FIGMA EDITORIAL DARK VARIABLES (#3:162) ============ */
+        :root {
+            --dark-bg: #12141A;
+            --dark-panel: #1F2129;
+            --text-primary: #FCFCFA;
+            --text-secondary: #C7C9D4;
+            --accent-mint: #B2E0C7;
+            --accent-indigo: #4F66E8;
+            --ink: #171C24;
+            --border-color: rgba(214, 217, 212, 0.25);
+            --error-red: #ff5c72;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.78rem;
+        }
+
+        .top-bar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .top-bar a:hover {
+            color: var(--text-primary);
+        }
+
+        .login-container {
+            background: var(--dark-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .studio-kicker {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-mint);
+            margin-bottom: 1rem;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-mint);
+        }
+
+        .form-input::placeholder {
+            color: rgba(199, 201, 212, 0.5);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0 1.25rem;
+        }
+
+        .checkbox-input {
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            accent-color: var(--accent-mint);
+        }
+
+        .checkbox-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            user-select: none;
+            flex: 1;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--accent-mint);
+            color: var(--ink);
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-login:hover:not(:disabled) {
+            filter: brightness(0.95);
+        }
+
+        .error-message {
+            background: rgba(255, 92, 114, 0.12);
+            border: 1px solid rgba(255, 92, 114, 0.4);
+            color: #ffb3be;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 12px;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .security-footer {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(214, 217, 212, 0.12);
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 1.75rem 1.25rem;
+            }
+            .login-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="top-bar">
+            <a href="/">← Retour au portfolio</a>
+            <a href="/admin/login">Studio Next.js ↗</a>
+        </div>
+
+        <div class="login-container">
+            <div class="studio-kicker">MA. / STUDIO</div>
+            <h1 class="login-title">Espace administrateur</h1>
+            <p class="login-subtitle">Connectez-vous pour gérer le portfolio.</p>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email" class="form-label">Adresse e-mail</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input" 
+                        placeholder=""
+                        value="admin@portfolio.dev"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Mot de passe</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input" 
+                        placeholder=""
+                        value="admin123"
+                        required
+                    />
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember" class="checkbox-input" checked />
+                    <label for="remember" class="checkbox-label">Se souvenir de moi (7 jours)</label>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Se connecter →
+                </button>
+            </form>
+
+            <div class="security-footer">
+                Accès réservé · Inscription désactivée
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const rememberCheckbox = document.getElementById('remember');
+        const errorMessage = document.getElementById('errorMessage');
+
+        const ALLOWED_EMAILS = ['admin@portfolio.dev', 'mike@alladoum.dev', 'alladoummike@gmail.com'];
+        const DEMO_PASSWORD = 'admin123';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedEmail = localStorage.getItem('adminEmail');
+            if (savedEmail) {
+                emailInput.value = savedEmail;
+                rememberCheckbox.checked = true;
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value.trim().toLowerCase();
+            const password = passwordInput.value;
+
+            errorMessage.classList.remove('show');
+            errorMessage.textContent = '';
+
+            if (!email || !password) {
+                showError('Veuillez remplir tous les champs');
+                return;
+            }
+
+            // Try server-side API first if running under Next.js
+            try {
+                const res = await fetch('/api/admin/auth', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, remember: rememberCheckbox.checked })
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.authenticated) {
+                        saveLocalSession(email);
+                        window.location.href = '/admin/dashboard';
+                        return;
+                    }
+                }
+            } catch (_) {
+                // Static server fallback
+            }
+
+            if (ALLOWED_EMAILS.includes(email) && password === DEMO_PASSWORD) {
+                saveLocalSession(email);
+                window.location.href = '/admin/dashboard.html';
+            } else {
+                showError('Adresse e-mail ou mot de passe incorrect.');
+            }
+        });
+
+        function saveLocalSession(email) {
+            if (rememberCheckbox.checked) {
+                localStorage.setItem('adminEmail', email);
+            } else {
+                localStorage.removeItem('adminEmail');
+            }
+            const duration = rememberCheckbox.checked ? 7 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
+            localStorage.setItem('adminSession', JSON.stringify({
+                email: email,
+                name: 'Mike Alladoum',
+                loginTime: Date.now(),
+                expiresAt: Date.now() + duration,
+                token: 'ma-session-' + Date.now()
+            }));
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+        }
+    </script>
+</body>
+</html>

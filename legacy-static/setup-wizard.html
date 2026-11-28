@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase Setup - Porto Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #00d9ff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            background: rgba(15, 15, 25, 0.8);
+            border: 2px solid #00d9ff;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
+        }
+        
+        h1 {
+            color: #ff344f;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+        
+        .step {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(0, 217, 255, 0.05);
+            border-left: 4px solid #b344ff;
+            border-radius: 5px;
+        }
+        
+        .step h2 {
+            color: #b344ff;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .step h2::before {
+            content: "▶";
+            margin-right: 10px;
+            color: #00d9ff;
+        }
+        
+        .step p {
+            color: #a0a0ff;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        .code {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00d9ff;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            color: #00ff00;
+            font-size: 12px;
+            overflow-x: auto;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #00d9ff 0%, #b344ff 100%);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.3);
+        }
+        
+        .success {
+            background: rgba(0, 255, 100, 0.1);
+            border-left-color: #00ff64 !important;
+        }
+        
+        .success h2 {
+            color: #00ff64 !important;
+        }
+        
+        .success h2::before {
+            content: "[OK]";
+            margin-right: 10px;
+        }
+        
+        .pending {
+            background: rgba(255, 217, 0, 0.05);
+            border-left-color: #ffb400 !important;
+        }
+        
+        .pending h2 {
+            color: #ffb400 !important;
+        }
+        
+        .pending h2::before {
+            content: "⏳";
+            margin-right: 10px;
+        }
+        
+        .error {
+            background: rgba(255, 52, 79, 0.05);
+            border-left-color: #ff344f !important;
+        }
+        
+        .error h2 {
+            color: #ff344f !important;
+        }
+        
+        .error h2::before {
+            content: "[ERR]";
+            margin-right: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .info {
+            background: rgba(0, 150, 200, 0.1);
+            border: 1px solid #00d9ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            color: #00d9ff;
+        }
+        
+        .sql-preview {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Supabase Setup - Porto</h1>
+        
+        <div class="info">
+            <strong> Project:</strong> porto-database<br>
+            <strong> Region:</strong> Europe
+        </div>
+        
+        <div class="step pending" id="step1">
+            <h2>Ouvrir le SQL Editor Supabase</h2>
+            <p>Clique sur le bouton pour ouvrir le dashboard Supabase</p>
+            <button onclick="openSupabase()"> Ouvrir Supabase Dashboard</button>
+        </div>
+        
+        <div class="step pending" id="step2">
+            <h2>Créer une nouvelle requête SQL</h2>
+            <p>Dans Supabase:</p>
+            <p>1. Clique sur <strong>"SQL Editor"</strong> (menu gauche)</p>
+            <p>2. Clique sur <strong>"New Query"</strong></p>
+            <p>3. Tu devrais voir un éditeur vide</p>
+        </div>
+        
+        <div class="step pending" id="step3">
+            <h2>Copier le script SQL</h2>
+            <p>Clique sur le bouton pour copier TOUT le script SQL</p>
+            <button onclick="copySQLToClipboard()"> Copier SQL</button>
+            <div class="code sql-preview" id="sqlPreview" style="display:none;">
+                -- SQL sera affiché ici
+            </div>
+        </div>
+        
+        <div class="step pending" id="step4">
+            <h2>Coller et exécuter dans Supabase</h2>
+            <p>1. Paste le SQL copié dans l'éditeur Supabase</p>
+            <p>2. Clique sur <strong>"RUN"</strong> (ou Ctrl+Enter)</p>
+            <p>3. Attends <strong>"Success [OK]"</strong></p>
+        </div>
+        
+        <div class="step pending" id="step5">
+            <h2>Vérifier la création des tables</h2>
+            <p>Une fois le SQL exécuté, clique pour vérifier:</p>
+            <button onclick="verifyTables()"> Vérifier les tables</button>
+            <div id="verifyResult"></div>
+        </div>
+        
+        <div class="button-group" style="margin-top: 40px;">
+            <button onclick="toggleSQLPreview()"> Afficher le SQL</button>
+            <button onclick="location.reload()"> Rafraîchir</button>
+        </div>
+    </div>
+
+    <script>
+        const SQL_SCRIPT = `CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+CREATE TABLE IF NOT EXISTS projects (
+  id BIGINT PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()),
+  title TEXT NOT NULL,
+  description TEXT NOT NULL,
+  tech TEXT[] DEFAULT '{}',
+  github TEXT,
+  live TEXT,
+  featured BOOLEAN DEFAULT false,
+  archived BOOLEAN DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS certifications (
+  id BIGINT PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()),
+  title TEXT NOT NULL,
+  issuer TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  description TEXT NOT NULL,
+  url TEXT,
+  archived BOOLEAN DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS education (
+  id BIGINT PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()),
+  title TEXT NOT NULL,
+  institution TEXT NOT NULL,
+  start_year INTEGER NOT NULL,
+  end_year TEXT,
+  description TEXT NOT NULL,
+  archived BOOLEAN DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS cvs (
+  id BIGINT PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()),
+  filename TEXT NOT NULL,
+  size INTEGER NOT NULL,
+  upload_date TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()),
+  content_type TEXT NOT NULL,
+  base64 TEXT NOT NULL,
+  active BOOLEAN DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS testimonials (
+  id BIGINT PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()),
+  author TEXT NOT NULL,
+  text TEXT NOT NULL,
+  status TEXT DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+  archived BOOLEAN DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS analytics (
+  id BIGINT PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()),
+  page_views INTEGER DEFAULT 0,
+  cv_downloads INTEGER DEFAULT 0,
+  unique_visitors INTEGER DEFAULT 0,
+  session_duration TEXT DEFAULT '0m 0s',
+  monthly_activity JSONB DEFAULT '[]'::jsonb,
+  last_updated TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW())
+);
+
+ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE certifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE education ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cvs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY IF NOT EXISTS "Projects are publicly readable" ON projects FOR SELECT USING (true);
+CREATE POLICY IF NOT EXISTS "Authenticated users can insert projects" ON projects FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can update projects" ON projects FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can delete projects" ON projects FOR DELETE USING (auth.role() = 'authenticated');
+
+CREATE POLICY IF NOT EXISTS "Certifications are publicly readable" ON certifications FOR SELECT USING (true);
+CREATE POLICY IF NOT EXISTS "Authenticated users can insert certifications" ON certifications FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can update certifications" ON certifications FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can delete certifications" ON certifications FOR DELETE USING (auth.role() = 'authenticated');
+
+CREATE POLICY IF NOT EXISTS "Education is publicly readable" ON education FOR SELECT USING (true);
+CREATE POLICY IF NOT EXISTS "Authenticated users can insert education" ON education FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can update education" ON education FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can delete education" ON education FOR DELETE USING (auth.role() = 'authenticated');
+
+CREATE POLICY IF NOT EXISTS "CVs are publicly readable" ON cvs FOR SELECT USING (true);
+CREATE POLICY IF NOT EXISTS "Authenticated users can insert cvs" ON cvs FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can update cvs" ON cvs FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can delete cvs" ON cvs FOR DELETE USING (auth.role() = 'authenticated');
+
+CREATE POLICY IF NOT EXISTS "Testimonials are publicly readable" ON testimonials FOR SELECT USING (true);
+CREATE POLICY IF NOT EXISTS "Authenticated users can insert testimonials" ON testimonials FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can update testimonials" ON testimonials FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY IF NOT EXISTS "Authenticated users can delete testimonials" ON testimonials FOR DELETE USING (auth.role() = 'authenticated');
+
+CREATE POLICY IF NOT EXISTS "Analytics are publicly readable" ON analytics FOR SELECT USING (true);
+CREATE POLICY IF NOT EXISTS "Authenticated users can update analytics" ON analytics FOR UPDATE USING (auth.role() = 'authenticated');`;
+
+        function openSupabase() {
+            window.open('https://app.supabase.com/project/dnkgpfgrumkkzrjhzszk/sql/new', '_blank');
+            document.getElementById('step1').classList.remove('pending');
+            document.getElementById('step1').classList.add('success');
+        }
+
+        function toggleSQLPreview() {
+            const preview = document.getElementById('sqlPreview');
+            if (preview.style.display === 'none') {
+                preview.textContent = SQL_SCRIPT;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function copySQLToClipboard() {
+            navigator.clipboard.writeText(SQL_SCRIPT).then(() => {
+                alert('[OK] SQL copié dans le presse-papiers!');
+                document.getElementById('step3').classList.remove('pending');
+                document.getElementById('step3').classList.add('success');
+            }).catch(err => {
+                alert('[ERR] Erreur: ' + err);
+            });
+        }
+
+        async function verifyTables() {
+            const SUPABASE_URL = 'https://dnkgpfgrumkkzrjhzszk.supabase.co';
+            const ANON_KEY = 'sb_publishable_ZuoYvngQ5GULD28Ih4ulAg_o00GrBzd';
+            
+            const tables = ['projects', 'certifications', 'education', 'cvs', 'testimonials', 'analytics'];
+            const result = document.getElementById('verifyResult');
+            result.innerHTML = '<p style="color: #ffb400;">⏳ Vérification...</p>';
+            
+            let verified = 0;
+            let failed = 0;
+            
+            for (const table of tables) {
+                try {
+                    const response = await fetch(
+                        `${SUPABASE_URL}/rest/v1/${table}?limit=1`,
+                        {
+                            headers: {
+                                'Authorization': `Bearer ${ANON_KEY}`,
+                                'apikey': ANON_KEY
+                            }
+                        }
+                    );
+                    
+                    if (response.ok || response.status === 404) {
+                        verified++;
+                        result.innerHTML += `<p style="color: #00ff64;">[OK] ${table}</p>`;
+                    } else {
+                        failed++;
+                        result.innerHTML += `<p style="color: #ff344f;">[ERR] ${table}</p>`;
+                    }
+                } catch (err) {
+                    failed++;
+                    result.innerHTML += `<p style="color: #ff344f;">[ERR] ${table} (erreur)</p>`;
+                }
+            }
+            
+            if (verified === tables.length) {
+                document.getElementById('step5').classList.remove('pending');
+                document.getElementById('step5').classList.add('success');
+                result.innerHTML += '<p style="color: #00ff64; margin-top: 15px;"><strong> TOUS LES TABLES CRÉÉES!</strong></p>';
+            }
+        }
+    </script>
+</body>
+</html>

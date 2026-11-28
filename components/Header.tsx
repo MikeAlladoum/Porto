@@ -1,130 +1,183 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { GradientText } from './UI';
+import Link from 'next/link';
+import { Moon, Sun, Menu, X } from 'lucide-react';
+import { usePortfolio } from '@/lib/portfolio-store';
 
 export const Header: React.FC = () => {
+  const { locale, setLocale, theme, toggleTheme, settings } = usePortfolio();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { name: 'About', href: '#about' },
-    { name: 'Tech Stack', href: '#tech-stack' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const navItems =
+    locale === 'fr'
+      ? [
+          { name: 'À propos', href: '#about' },
+          { name: 'Projets', href: '#projects' },
+          { name: 'Compétences', href: '#tech-stack' },
+          { name: 'Certifications', href: '#certifications' },
+          { name: 'Services', href: '#services' },
+          { name: 'FAQ', href: '#faq' },
+          { name: 'Contact', href: '#contact' },
+        ]
+      : [
+          { name: 'About', href: '#about' },
+          { name: 'Projects', href: '#projects' },
+          { name: 'Skills', href: '#tech-stack' },
+          { name: 'Credentials', href: '#certifications' },
+          { name: 'Services', href: '#services' },
+          { name: 'FAQ', href: '#faq' },
+          { name: 'Contact', href: '#contact' },
+        ];
 
   return (
-    <motion.header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header
+      className={`sticky top-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-neo-dark/80 backdrop-blur-md border-b border-neo-accent/20 py-3'
-          : 'bg-transparent py-6'
+          ? 'bg-editorial-bg/95 dark:bg-editorial-dark/95 backdrop-blur-md border-b border-editorial-stroke dark:border-white/10 py-3.5'
+          : 'bg-editorial-bg dark:bg-editorial-dark py-5'
       }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <motion.a
-            href="#"
-            className="flex items-center gap-2 text-xl font-bold"
-            whileHover={{ scale: 1.05 }}
-          >
-            <span className="text-2xl">💻</span>
-            <GradientText type="cyan">MIKE</GradientText>
-          </motion.a>
+      <div className="max-w-[1296px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4">
+          {/* Brand Logo: Clicking MA. opens /admin/login discreetly */}
+          <div className="text-[26px] font-bold tracking-tight text-editorial-ink dark:text-editorial-bg flex items-center gap-2 select-none">
+            <Link
+              href="/admin/login"
+              aria-label="MA."
+              className="text-editorial-ink dark:text-editorial-bg cursor-default"
+            >
+              {settings.brandShort || 'MA.'}
+            </Link>
+            <a
+              href="#"
+              className="hidden sm:inline-block text-xs font-medium text-editorial-muted dark:text-editorial-muted-dark"
+            >
+              {settings.fullName}
+            </a>
+          </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Navigation principale">
             {navItems.map((item) => (
-              <motion.a
-                key={item.name}
+              <a
+                key={item.href}
                 href={item.href}
-                className="text-neo-text-light hover:text-neo-accent transition-colors relative group"
-                whileHover={{ scale: 1.05 }}
+                className="text-[12px] font-medium text-editorial-muted dark:text-editorial-muted-dark hover:text-editorial-ink dark:hover:text-editorial-bg transition-colors"
               >
                 {item.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-neo-accent group-hover:w-full transition-all duration-300" />
-              </motion.a>
+              </a>
             ))}
           </nav>
 
-          {/* CTA Button */}
-          <motion.a
-            href="#contact"
-            className="hidden md:inline-block px-6 py-2 rounded-lg border-2 border-neo-accent text-neo-accent hover:bg-neo-accent hover:text-neo-dark transition-all font-semibold"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Get In Touch
-          </motion.a>
+          {/* Controls: FR / EN + Theme Toggle + Discreet Studio Dot */}
+          <div className="hidden md:flex items-center gap-2.5">
+            {/* Language Switcher matching Figma Component #3:243 */}
+            <button
+              type="button"
+              onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
+              aria-label="Changer de langue / Switch language"
+              className="h-[44px] px-3.5 rounded-[8px] bg-editorial-bg dark:bg-editorial-panel border border-editorial-stroke dark:border-white/15 text-[12px] font-medium text-editorial-ink dark:text-editorial-bg hover:bg-editorial-paper dark:hover:bg-white/10 transition-colors flex items-center gap-1.5"
+            >
+              <span className={locale === 'fr' ? 'font-bold text-editorial-accent dark:text-editorial-mint' : 'opacity-60'}>
+                FR
+              </span>
+              <span className="opacity-40">/</span>
+              <span className={locale === 'en' ? 'font-bold text-editorial-accent dark:text-editorial-mint' : 'opacity-60'}>
+                EN
+              </span>
+            </button>
 
-          {/* Mobile menu button */}
-          <motion.button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex flex-col gap-1.5"
-            whileTap={{ scale: 0.95 }}
-          >
-            <motion.span
-              className="w-6 h-0.5 bg-neo-accent-light block"
-              animate={mobileMenuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
+            {/* Hybrid Light / Dark Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === 'light'
+                  ? locale === 'fr'
+                    ? 'Activer le mode sombre'
+                    : 'Switch to dark mode'
+                  : locale === 'fr'
+                  ? 'Activer le mode clair'
+                  : 'Switch to light mode'
+              }
+              title={theme === 'light' ? 'Mode sombre / Dark' : 'Mode clair / Light'}
+              className="h-[44px] px-3.5 rounded-[8px] bg-editorial-bg dark:bg-editorial-panel border border-editorial-stroke dark:border-white/15 text-[12px] font-medium text-editorial-ink dark:text-editorial-bg hover:bg-editorial-paper dark:hover:bg-white/10 transition-colors flex items-center gap-2"
+            >
+              {theme === 'light' ? (
+                <>
+                  <Moon className="w-3.5 h-3.5" />
+                  <span>Sombre</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="w-3.5 h-3.5" />
+                  <span>Clair</span>
+                </>
+              )}
+            </button>
+
+            {/* Discreet Studio Access (only known to owner) */}
+            <Link
+              href="/admin/login"
+              aria-label="Accès privé"
+              className="h-2.5 w-2.5 rounded-full bg-editorial-stroke/50 dark:bg-white/15 hover:bg-editorial-accent dark:hover:bg-editorial-mint transition-colors"
             />
-            <motion.span
-              className="w-6 h-0.5 bg-neo-accent-light block"
-              animate={mobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-            />
-            <motion.span
-              className="w-6 h-0.5 bg-neo-accent-light block"
-              animate={mobileMenuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
-            />
-          </motion.button>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
+              className="h-9 px-2.5 rounded-[8px] bg-editorial-bg dark:bg-editorial-panel border border-editorial-stroke dark:border-white/15 text-[11px] font-semibold"
+            >
+              {locale === 'fr' ? 'FR / en' : 'fr / EN'}
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Changer le thème"
+              className="h-9 w-9 rounded-[8px] bg-editorial-bg dark:bg-editorial-panel border border-editorial-stroke dark:border-white/15 text-xs flex items-center justify-center text-editorial-ink dark:text-editorial-bg"
+            >
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Menu"
+              className="h-9 px-3 rounded-[8px] bg-editorial-ink text-editorial-bg dark:bg-editorial-bg dark:text-editorial-ink text-xs font-medium flex items-center gap-1.5"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Navigation */}
-        <motion.div
-          className="md:hidden mt-4 space-y-2"
-          initial={{ height: 0, opacity: 0 }}
-          animate={
-            mobileMenuOpen
-              ? { height: 'auto', opacity: 1 }
-              : { height: 0, opacity: 0 }
-          }
-          transition={{ duration: 0.3 }}
-          style={{ overflow: 'hidden' }}
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-4 text-neo-text-light hover:text-neo-accent transition-colors"
-            >
-              {item.name}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 px-4 text-neo-accent font-semibold border-t border-neo-accent/20 mt-2"
-          >
-            Get In Touch
-          </a>
-        </motion.div>
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden mt-4 p-4 rounded-[12px] bg-editorial-paper dark:bg-editorial-panel border border-editorial-stroke dark:border-white/15 space-y-2">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-2 px-3 rounded-[8px] text-[13px] font-medium text-editorial-ink dark:text-editorial-bg hover:bg-editorial-bg dark:hover:bg-white/5"
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-    </motion.header>
+    </header>
   );
 };

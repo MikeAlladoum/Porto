@@ -390,7 +390,7 @@ async function supabaseUpdateAnalytics(analytics) {
 // Sync localStorage to Supabase
 async function syncLocalStorageToSupabase() {
     try {
-        console.log('🔄 Syncing localStorage to Supabase...');
+        console.log(' Syncing localStorage to Supabase...');
         
         // Sync projects
         const projects = JSON.parse(localStorage.getItem('adminProjects') || '[]');
@@ -426,7 +426,7 @@ async function syncLocalStorageToSupabase() {
         const analytics = JSON.parse(localStorage.getItem('adminAnalytics') || '{}');
         await supabaseUpdateAnalytics(analytics);
         
-        console.log('✅ Sync complete!');
+        console.log('[OK] Sync complete!');
         return { success: true };
     } catch (error) {
         console.error('Sync error:', error);
@@ -479,4 +479,4 @@ window.supabaseAPI = {
     syncLocalStorageToSupabase: syncLocalStorageToSupabase
 };
 
-console.log('✅ Supabase API loaded successfully!');
+console.log('[OK] Supabase API loaded successfully!');

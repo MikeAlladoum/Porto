@@ -1,18 +1,19 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { socialLinks } from '@/lib/data';
-import { Card, SectionTitle, NeonButton, GradientText } from './UI';
+import { usePortfolio } from '@/lib/portfolio-store';
 
 export const ContactSection: React.FC = () => {
+  const { locale, faqs, settings, submitContactMessage } = usePortfolio();
+  const [openFaqId, setOpenFaqId] = useState<string | null>(faqs[0]?.id || 'faq-1');
+  const [showContactForm, setShowContactForm] = useState(false);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: '',
   });
-
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -22,158 +23,238 @@ export const ContactSection: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the email
-    console.log('Form submitted:', formData);
+    submitContactMessage(formData);
     setSubmitted(true);
     setTimeout(() => {
       setFormData({ name: '', email: '', subject: '', message: '' });
       setSubmitted(false);
-    }, 3000);
+    }, 3500);
   };
 
-  return (
-    <section id="contact" className="py-20 relative">
-      <div className="container mx-auto px-4">
-        <SectionTitle
-          title="Let's Connect"
-          subtitle="Ready to collaborate on your next Web3 project?"
-        />
+  const whatsappNumber = (settings.whatsapp || '+22892361187').replace(/[^0-9]/g, '');
 
-        <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <Card variant="glass">
-              <h3 className="text-2xl font-bold text-neo-accent-light mb-6">Send a Message</h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
+  return (
+    <section id="faq" className="py-10">
+      <div className="max-w-[1296px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Top Row: FAQ Accordion (Left) + Contact Summary & Form (Right) matching Figma #3:347 - #3:360 */}
+        <div className="grid lg:grid-cols-[1.3fr_0.7fr] gap-8 items-start">
+          {/* FAQ Accordion */}
+          <div>
+            <h3 className="text-[24px] font-bold text-editorial-ink dark:text-editorial-bg mb-4">
+              FAQ
+            </h3>
+            <div className="space-y-3">
+              {faqs.map((faq) => {
+                const isOpen = openFaqId === faq.id;
+                const question = locale === 'fr' ? faq.questionFr : faq.questionEn;
+                const answer = locale === 'fr' ? faq.answerFr : faq.answerEn;
+
+                return (
+                  <div
+                    key={faq.id}
+                    className="rounded-[8px] bg-editorial-bg dark:bg-editorial-panel border border-editorial-stroke dark:border-white/15 overflow-hidden transition-all"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
+                      className="w-full min-h-[52px] px-5 py-3.5 flex items-center justify-between gap-4 text-left"
+                    >
+                      <span className="text-[12px] sm:text-[13px] font-medium text-editorial-ink dark:text-editorial-bg">
+                        {question}
+                      </span>
+                      <span className="text-[18px] font-bold text-editorial-accent dark:text-editorial-mint leading-none select-none">
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 pt-1 border-t border-editorial-stroke/50 dark:border-white/10 text-[12px] text-editorial-muted dark:text-editorial-muted-dark leading-relaxed">
+                        {answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Direct Contact Panel */}
+          <div id="contact" className="rounded-[12px] bg-editorial-bg dark:bg-editorial-panel border border-editorial-stroke dark:border-white/15 p-6">
+            <h3 className="text-[24px] font-bold text-editorial-ink dark:text-editorial-bg mb-2">
+              Contact
+            </h3>
+            <p className="text-[12px] text-editorial-muted dark:text-editorial-muted-dark mb-4">
+              {locale === 'fr'
+                ? 'Email professionnel · GitHub · LinkedIn · WhatsApp · Formulaire de contact'
+                : 'Professional email · GitHub · LinkedIn · WhatsApp · Contact form'}
+            </p>
+
+            <div className="space-y-2 text-[12px] mb-5">
+              <div className="flex items-center justify-between py-1.5 border-b border-editorial-stroke/60 dark:border-white/10">
+                <span className="text-editorial-muted dark:text-editorial-muted-dark">
+                  {locale === 'fr' ? 'Localisation' : 'Location'}
+                </span>
+                <span className="font-semibold text-editorial-ink dark:text-editorial-bg">
+                  {locale === 'fr' ? settings.locationFr : settings.locationEn}
+                </span>
+              </div>
+              <div className="flex items-center justify-between py-1.5 border-b border-editorial-stroke/60 dark:border-white/10">
+                <span className="text-editorial-muted dark:text-editorial-muted-dark">
+                  {locale === 'fr' ? 'Disponibilité' : 'Availability'}
+                </span>
+                <span className="font-semibold text-emerald-700 dark:text-editorial-mint">
+                  {locale === 'fr' ? settings.availabilityFr : settings.availabilityEn}
+                </span>
+              </div>
+              <div className="flex items-center justify-between py-1.5">
+                <span className="text-editorial-muted dark:text-editorial-muted-dark">Email</span>
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="font-semibold text-editorial-accent dark:text-editorial-mint hover:underline"
+                >
+                  {settings.email}
+                </a>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowContactForm(!showContactForm)}
+              className="h-[40px] px-5 rounded-[8px] bg-editorial-ink text-editorial-bg dark:bg-editorial-mint dark:text-editorial-dark text-[11px] font-medium hover:opacity-90 transition-opacity w-full sm:w-auto"
+            >
+              {showContactForm
+                ? locale === 'fr'
+                  ? 'Masquer le formulaire'
+                  : 'Hide contact form'
+                : locale === 'fr'
+                ? 'Envoyer un message ↗'
+                : 'Send a message ↗'}
+            </button>
+
+            {showContactForm && (
+              <form onSubmit={handleSubmit} className="mt-5 pt-4 border-t border-editorial-stroke dark:border-white/10 space-y-3">
                 <div>
-                  <label className="block text-neo-text-light text-sm font-semibold mb-2">
-                    Your Name
+                  <label className="block text-[11px] font-medium mb-1">
+                    {locale === 'fr' ? 'Votre nom *' : 'Your name *'}
                   </label>
                   <input
                     type="text"
                     name="name"
+                    required
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="John Doe"
-                    className="w-full px-4 py-3 rounded-lg bg-neo-dark/50 border border-neo-accent/30 text-neo-text placeholder-neo-text-light/50 focus:outline-none focus:border-neo-accent transition-all"
-                    required
+                    placeholder="Jean Dupont"
+                    className="w-full h-[38px] px-3 rounded-[8px] bg-editorial-paper dark:bg-editorial-dark border border-editorial-stroke dark:border-white/15 text-[12px]"
                   />
                 </div>
-
                 <div>
-                  <label className="block text-neo-text-light text-sm font-semibold mb-2">
-                    Email
-                  </label>
+                  <label className="block text-[11px] font-medium mb-1">Email *</label>
                   <input
                     type="email"
                     name="email"
+                    required
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="you@example.com"
-                    className="w-full px-4 py-3 rounded-lg bg-neo-dark/50 border border-neo-accent/30 text-neo-text placeholder-neo-text-light/50 focus:outline-none focus:border-neo-accent transition-all"
-                    required
+                    placeholder="vous@exemple.com"
+                    className="w-full h-[38px] px-3 rounded-[8px] bg-editorial-paper dark:bg-editorial-dark border border-editorial-stroke dark:border-white/15 text-[12px]"
                   />
                 </div>
-
                 <div>
-                  <label className="block text-neo-text-light text-sm font-semibold mb-2">
-                    Subject
+                  <label className="block text-[11px] font-medium mb-1">
+                    {locale === 'fr' ? 'Sujet *' : 'Subject *'}
                   </label>
                   <input
                     type="text"
                     name="subject"
+                    required
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Let's collaborate..."
-                    className="w-full px-4 py-3 rounded-lg bg-neo-dark/50 border border-neo-accent/30 text-neo-text placeholder-neo-text-light/50 focus:outline-none focus:border-neo-accent transition-all"
-                    required
+                    placeholder={locale === 'fr' ? 'Projet Web3 / Application...' : 'Web3 / Software project...'}
+                    className="w-full h-[38px] px-3 rounded-[8px] bg-editorial-paper dark:bg-editorial-dark border border-editorial-stroke dark:border-white/15 text-[12px]"
                   />
                 </div>
-
                 <div>
-                  <label className="block text-neo-text-light text-sm font-semibold mb-2">
-                    Message
-                  </label>
+                  <label className="block text-[11px] font-medium mb-1">Message *</label>
                   <textarea
                     name="message"
+                    rows={3}
+                    required
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Your message here..."
-                    rows={5}
-                    className="w-full px-4 py-3 rounded-lg bg-neo-dark/50 border border-neo-accent/30 text-neo-text placeholder-neo-text-light/50 focus:outline-none focus:border-neo-accent transition-all resize-none"
-                    required
+                    placeholder={locale === 'fr' ? 'Décrivez votre besoin...' : 'Describe your project...'}
+                    className="w-full p-3 rounded-[8px] bg-editorial-paper dark:bg-editorial-dark border border-editorial-stroke dark:border-white/15 text-[12px] resize-none"
                   />
                 </div>
-
-                <motion.button
+                <button
                   type="submit"
-                  className="w-full px-6 py-3 rounded-lg bg-neo-accent text-neo-dark font-semibold hover:shadow-neon transition-all"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  className="w-full h-[40px] rounded-[8px] bg-editorial-accent text-white text-[12px] font-semibold hover:opacity-95"
                 >
-                  {submitted ? '✓ Sent!' : 'Send Message'}
-                </motion.button>
+                  {submitted
+                    ? locale === 'fr'
+                      ? 'Message envoyé avec succès'
+                      : 'Message sent successfully'
+                    : locale === 'fr'
+                    ? 'Envoyer le message'
+                    : 'Send Message'}
+                </button>
               </form>
-            </Card>
-          </motion.div>
+            )}
+          </div>
+        </div>
 
-          {/* Social Links & Info */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            {/* Social Links */}
-            <Card variant="glass">
-              <h3 className="text-2xl font-bold text-neo-accent-light mb-6">Connect With Me</h3>
-              <div className="space-y-3">
-                {socialLinks.map((link, index) => (
-                  <motion.a
-                    key={link.name}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-lg border border-neo-accent/20 hover:border-neo-accent hover:bg-neo-accent/10 transition-all"
-                    whileHover={{ x: 5 }}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <span className="text-2xl">{link.icon}</span>
-                    <div>
-                      <p className="font-semibold text-neo-accent">{link.name}</p>
-                      <p className="text-xs text-neo-text-light">{link.url.replace(/^https?:\/\//, '').split('/')[0]}</p>
-                    </div>
-                    <span className="ml-auto text-neo-accent-light">→</span>
-                  </motion.a>
-                ))}
-              </div>
-            </Card>
+        {/* Bottom Dark Banner matching Figma #3:111 ("05 / SERVICES & CONTACT") */}
+        <div className="rounded-[18px] bg-editorial-dark text-editorial-bg p-6 sm:p-10 border border-editorial-stroke/20">
+          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-editorial-mint mb-2">
+            {locale === 'fr' ? '05 / SERVICES & CONTACT' : '05 / SERVICES & CONTACT'}
+          </p>
+          <h2 className="text-[26px] sm:text-[28px] font-bold text-editorial-bg mb-2">
+            {locale === 'fr'
+              ? 'Construisons quelque chose d’utile.'
+              : 'Let’s build something useful together.'}
+          </h2>
+          <p className="text-[13px] text-editorial-muted-dark mb-6">
+            {locale === 'fr'
+              ? 'Smart contracts · Applications web · APIs · Prototypes produit'
+              : 'Smart contracts · Web applications · APIs · Product prototypes'}
+          </p>
 
-            {/* Quick Info */}
-            <Card variant="glass">
-              <h3 className="text-lg font-bold text-neo-accent-light mb-4">Quick Info</h3>
-              <div className="space-y-3">
-                <div>
-                  <p className="text-sm text-neo-text-light">📍 Location</p>
-                  <p className="font-semibold text-neo-accent">Lomé, Togo</p>
-                </div>
-                <div>
-                  <p className="text-sm text-neo-text-light">💼 Availability</p>
-                  <p className="font-semibold text-neo-accent">Open for Remote Roles</p>
-                </div>
-                <div>
-                  <p className="text-sm text-neo-text-light">⚡ Response Time</p>
-                  <p className="font-semibold text-neo-accent">24-48 hours</p>
-                </div>
-              </div>
-            </Card>
-          </motion.div>
+          <div className="flex flex-wrap items-center gap-3.5 mb-8">
+            <a
+              href={`mailto:${settings.email}`}
+              className="h-[44px] px-5 rounded-[8px] bg-editorial-mint text-editorial-dark text-[12px] font-medium inline-flex items-center justify-center hover:opacity-95"
+            >
+              {locale === 'fr' ? 'Me contacter ↗' : 'Contact me ↗'}
+            </a>
+            <a
+              href={settings.github || 'https://github.com/MikeAlladoum'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-[44px] px-5 rounded-[8px] bg-editorial-panel text-editorial-bg border border-editorial-stroke/40 hover:border-editorial-mint text-[12px] font-medium inline-flex items-center justify-center"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={settings.linkedin || 'https://linkedin.com/in/mikealladoum'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-[44px] px-5 rounded-[8px] bg-editorial-panel text-editorial-bg border border-editorial-stroke/40 hover:border-editorial-mint text-[12px] font-medium inline-flex items-center justify-center"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={`https://wa.me/${whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-[44px] px-5 rounded-[8px] bg-editorial-panel text-editorial-bg border border-editorial-stroke/40 hover:border-editorial-mint text-[12px] font-medium inline-flex items-center justify-center"
+            >
+              WhatsApp ↗
+            </a>
+          </div>
+
+          <p className="text-[11px] text-editorial-muted-dark">
+            {locale === 'fr'
+              ? `FAQ · Témoignages soumis puis approuvés · © ${settings.fullName}`
+              : `FAQ · Moderated testimonials · © ${settings.fullName}`}
+          </p>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import './globals.css';
+import React from 'react';
 import {
   Header,
   HeroSection,
@@ -16,75 +16,37 @@ import {
 } from '@/components';
 
 export default function Home() {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
-
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={isLoaded ? { opacity: 1 } : { opacity: 0 }}
-      transition={{ duration: 0.8 }}
-      className="min-h-screen bg-neo-darker"
-    >
-      {/* Header/Navigation */}
+    <main className="min-h-screen bg-editorial-bg dark:bg-editorial-dark text-editorial-ink dark:text-editorial-bg transition-colors duration-200">
+      {/* Header / Navigation */}
       <Header />
 
-      {/* Hero Section */}
+      {/* Editorial Hero Section */}
       <HeroSection />
 
-      {/* About Me Section */}
+      {/* 01 / À PROPOS */}
       <AboutSection />
 
-      {/* Tech Stack Section */}
-      <TechStackSection />
-
-      {/* Projects Section */}
+      {/* 02 / PROJETS SÉLECTIONNÉS (Dark Surface) */}
       <ProjectsSection />
 
-      {/* Certifications Section */}
+      {/* 03 / COMPÉTENCES */}
+      <TechStackSection />
+
+      {/* 04 / CERTIFICATIONS & FORMATION */}
       <CertificationsSection />
 
-      {/* Experience Timeline Section */}
+      {/* Chronologie Technique */}
       <ExperienceSection />
 
-      {/* Testimonials Section */}
+      {/* Services & Témoignages (avec formulaire Recommander Mike) */}
       <TestimonialsSection />
 
-      {/* Contact Section */}
+      {/* FAQ + Contact + 05 / SERVICES & CONTACT */}
       <ContactSection />
 
       {/* Footer */}
       <Footer />
-
-      {/* Floating background elements */}
-      <motion.div
-        className="fixed -bottom-40 -left-40 w-80 h-80 bg-neo-accent-purple/10 rounded-full blur-3xl pointer-events-none"
-        animate={{
-          y: [0, 30, 0],
-          x: [0, 30, 0],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
-
-      <motion.div
-        className="fixed -top-40 -right-40 w-80 h-80 bg-neo-accent-pink/10 rounded-full blur-3xl pointer-events-none"
-        animate={{
-          y: [0, -30, 0],
-          x: [0, -30, 0],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
-    </motion.main>
+    </main>
   );
 }

@@ -7,41 +7,44 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* ============ CSS VARIABLES ============ */
+        /* ============ CSS VARIABLES (FIGMA EDITORIAL DESIGN SYSTEM) ============ */
         :root {
-            --primary-cyan: #00d9ff;
-            --primary-purple: #b344ff;
-            --primary-pink: #ff344f;
-            --dark-bg: #0a0e27;
-            --dark-secondary: #1a1f3a;
-            --text-primary: #e0e0ff;
-            --text-secondary: #b0b0d0;
-            --border-color: rgba(0, 217, 255, 0.2);
-            --shadow-glow: 0 0 30px rgba(0, 217, 255, 0.3);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --primary-cyan: #B2E0C7;
+            --primary-purple: #4F66E8;
+            --primary-pink: #ff5c72;
+            --dark-bg: #12141A;
+            --dark-secondary: #1F2129;
+            --text-primary: #FCFCFA;
+            --text-secondary: #C7C9D4;
+            --border-color: rgba(214, 217, 212, 0.22);
+            --shadow-glow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         /* LIGHT THEME */
         html.light-theme {
-            --dark-bg: #f5f7fa;
-            --dark-secondary: #ffffff;
-            --text-primary: #1a1f3a;
-            --text-secondary: #6b7280;
-            --border-color: rgba(0, 217, 255, 0.15);
-            --shadow-glow: 0 0 30px rgba(0, 217, 255, 0.15);
+            --primary-cyan: #4F66E8;
+            --primary-purple: #171C24;
+            --dark-bg: #FCFCFA;
+            --dark-secondary: #F2F2EB;
+            --text-primary: #171C24;
+            --text-secondary: #616975;
+            --border-color: #D6D9D4;
+            --shadow-glow: 0 10px 30px rgba(23, 28, 36, 0.06);
         }
 
         html.light-theme body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            background: #FCFCFA;
         }
 
         html.light-theme .sidebar {
-            background: rgba(255, 255, 255, 0.7);
-            border-right-color: var(--border-color);
+            background: #12141A;
+            color: #FCFCFA;
+            border-right-color: #2A2F3D;
         }
 
         html.light-theme .main-content {
-            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            background: #FCFCFA;
         }
 
         html.light-theme .stat-card,
@@ -862,7 +865,7 @@
         <!-- DASHBOARD HOME -->
         <section id="dashboard" class="section active">
             <div class="header">
-                <h1>📊 Dashboard</h1>
+                <h1> Dashboard</h1>
                 <div class="header-actions">
                     <span style="color: var(--text-secondary);">Welcome Back!</span>
                 </div>
@@ -871,27 +874,27 @@
             <!-- Stats Grid -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon">📁</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-label">Nombre de Projets</div>
                     <div class="stat-value">6</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">📥</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-label">Téléchargements CV</div>
                     <div class="stat-value">248</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">👥</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-label">Visiteurs</div>
                     <div class="stat-value">1.2K</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🏆</div>
+                    <div class="stat-icon">AWARD</div>
                     <div class="stat-label">Certifications</div>
                     <div class="stat-value">4</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">💬</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-label">Messages</div>
                     <div class="stat-value">15</div>
                 </div>
@@ -904,7 +907,7 @@
 
             <!-- Chart -->
             <div class="chart-container">
-                <div class="chart-title">📈 Activité Mensuelle</div>
+                <div class="chart-title"> Activité Mensuelle</div>
                 <div class="chart">
                     <div class="chart-bar" style="height: 45%;"></div>
                     <div class="chart-bar" style="height: 62%;"></div>
@@ -920,7 +923,7 @@
         <!-- PROJECTS SECTION -->
         <section id="projects" class="section">
             <div class="header">
-                <h1>📁 Gestion des Projets</h1>
+                <h1> Gestion des Projets</h1>
                 <div class="header-actions">
                     <button class="btn btn-primary" id="addProjectBtn">
                         <i class="fas fa-plus"></i> Nouveau Projet
@@ -954,7 +957,7 @@
         <!-- CERTIFICATES SECTION -->
         <section id="certificates" class="section">
             <div class="header">
-                <h1>🏆 Gestion des Certifications</h1>
+                <h1>Gestion des Certifications</h1>
                 <div class="header-actions">
                     <button class="btn btn-primary" id="addCertificateBtn">
                         <i class="fas fa-plus"></i> Nouvelle Certification
@@ -988,7 +991,7 @@
         <!-- EDUCATION SECTION -->
         <section id="education" class="section">
             <div class="header">
-                <h1>🎓 Gestion de l'Éducation</h1>
+                <h1>Gestion de l'Éducation</h1>
                 <div class="header-actions">
                     <button class="btn btn-primary" id="addEducationBtn">
                         <i class="fas fa-plus"></i> Nouvelle Formation
@@ -1022,7 +1025,7 @@
         <!-- CV SECTION -->
         <section id="cv" class="section">
             <div class="header">
-                <h1>📄 Gestion CV</h1>
+                <h1> Gestion CV</h1>
                 <div class="header-actions">
                     <button id="uploadCVBtn" class="btn btn-primary">
                         <i class="fas fa-upload"></i> Télécharger CV
@@ -1099,7 +1102,7 @@
         <!-- ANALYTICS SECTION -->
         <section id="analytics" class="section">
             <div class="header">
-                <h1>📊 Analytics Dashboard</h1>
+                <h1> Analytics Dashboard</h1>
                 <button id="resetAnalyticsBtn" class="btn-small btn-small-edit">
                     <i class="fas fa-redo"></i> Reset Stats
                 </button>
@@ -1107,22 +1110,22 @@
 
             <!-- KEY METRICS -->
             <div style="margin-bottom: 2rem;">
-                <h3 style="color: var(--primary-cyan); margin-bottom: 1rem; font-size: 1.1rem;">📈 Métriques Principales</h3>
+                <h3 style="color: var(--primary-cyan); margin-bottom: 1rem; font-size: 1.1rem;"> Métriques Principales</h3>
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <div class="stat-label">👁️ Page Views</div>
+                        <div class="stat-label"> Page Views</div>
                         <div class="stat-value" id="analyticsPageViews">3.4K</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-label">📥 CV Téléchargés</div>
+                        <div class="stat-label"> CV Téléchargés</div>
                         <div class="stat-value" id="analyticsCVDownloads">248</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-label">👥 Visiteurs Uniques</div>
+                        <div class="stat-label"> Visiteurs Uniques</div>
                         <div class="stat-value" id="analyticsUniqueVisitors">1.2K</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-label">⏱️ Durée Session (Avg)</div>
+                        <div class="stat-label"> Durée Session (Avg)</div>
                         <div class="stat-value" id="analyticsSessionDuration">3m 42s</div>
                     </div>
                 </div>
@@ -1194,16 +1197,50 @@
             </div>
         </section>
 
-        <!-- SETTINGS SECTION -->
+        <!-- SETTINGS SECTION (FIGMA #11:26 LOCATION & AVAILABILITY) -->
         <section id="settings" class="section">
             <div class="header">
-                <h1>⚙️ Paramètres</h1>
+                <h1> Paramètres · Localisation & Disponibilité</h1>
                 <div class="header-actions"></div>
             </div>
-            <div class="chart-container">
-                <p style="color: var(--text-secondary); text-align: center; padding: 2rem;">
-                    ⚙️ Paramètres du profil - À développer
-                </p>
+            <div class="chart-container" style="max-width: 780px;">
+                <form id="settingsForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="settingLocationFr">Localisation (FR)</label>
+                            <input type="text" id="settingLocationFr" value="Lomé, Togo" />
+                        </div>
+                        <div class="form-group">
+                            <label for="settingLocationEn">Location (EN)</label>
+                            <input type="text" id="settingLocationEn" value="Lomé, Togo" />
+                        </div>
+                        <div class="form-group">
+                            <label for="settingAvailabilityFr">Disponibilité (FR)</label>
+                            <input type="text" id="settingAvailabilityFr" value="Disponible pour opportunités à distance" />
+                        </div>
+                        <div class="form-group">
+                            <label for="settingAvailabilityEn">Availability (EN)</label>
+                            <input type="text" id="settingAvailabilityEn" value="Available for remote opportunities" />
+                        </div>
+                        <div class="form-group">
+                            <label for="settingEmail">Email de contact</label>
+                            <input type="email" id="settingEmail" value="alladoummike@gmail.com" />
+                        </div>
+                        <div class="form-group">
+                            <label for="settingWhatsapp">WhatsApp</label>
+                            <input type="text" id="settingWhatsapp" value="+228 92 78 68 00" />
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="settingAvailable" checked />
+                            <span>Statut actif (Voyant vert disponible sur le portfolio)</span>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">Enregistrer les paramètres</button>
+                    </div>
+                </form>
             </div>
         </section>
     </main>
@@ -1218,7 +1255,7 @@
             <form id="projectForm">
                 <div class="form-group">
                     <label for="projectTitle">Titre *</label>
-                    <input type="text" id="projectTitle" required placeholder="ex: KOYA" />
+                    <input type="text" id="projectTitle" required placeholder="ex: Smart Contract Auditor" />
                 </div>
                 <div class="form-group">
                     <label for="projectDescription">Description *</label>
@@ -1226,7 +1263,12 @@
                 </div>
                 <div class="form-group">
                     <label for="projectTech">Technologies (séparées par des virgules) *</label>
-                    <input type="text" id="projectTech" required placeholder="ex: React, Web3, Solana" />
+                    <input type="text" id="projectTech" required placeholder="ex: Solidity, React, TypeScript" />
+                </div>
+                <div class="form-group">
+                    <label for="projectCoverImage">Image de couverture (URL ou téléversement)</label>
+                    <input type="text" id="projectCoverImage" placeholder="/assets/projects/smart-contract-auditor.svg" />
+                    <input type="file" id="projectCoverFile" accept="image/*" style="margin-top: 0.5rem;" />
                 </div>
                 <div class="form-group">
                     <label for="projectGithub">Lien GitHub</label>
@@ -1413,6 +1455,60 @@
 
         checkAuth();
 
+        // ============ SETTINGS (LOCATION & AVAILABILITY) ============
+        const SETTINGS_KEY = 'ma_settings';
+        function loadSiteSettings() {
+            try {
+                const raw = localStorage.getItem(SETTINGS_KEY);
+                if (!raw) return;
+                const s = JSON.parse(raw);
+                if (s.locationFr) document.getElementById('settingLocationFr').value = s.locationFr;
+                if (s.locationEn) document.getElementById('settingLocationEn').value = s.locationEn;
+                if (s.availabilityFr) document.getElementById('settingAvailabilityFr').value = s.availabilityFr;
+                if (s.availabilityEn) document.getElementById('settingAvailabilityEn').value = s.availabilityEn;
+                if (s.email) document.getElementById('settingEmail').value = s.email;
+                if (s.whatsapp) document.getElementById('settingWhatsapp').value = s.whatsapp;
+                if (typeof s.available === 'boolean') document.getElementById('settingAvailable').checked = s.available;
+            } catch (_) {}
+        }
+        loadSiteSettings();
+
+        const settingsFormEl = document.getElementById('settingsForm');
+        if (settingsFormEl) {
+            settingsFormEl.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const current = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+                const updated = {
+                    ...current,
+                    locationFr: document.getElementById('settingLocationFr').value,
+                    locationEn: document.getElementById('settingLocationEn').value,
+                    availabilityFr: document.getElementById('settingAvailabilityFr').value,
+                    availabilityEn: document.getElementById('settingAvailabilityEn').value,
+                    email: document.getElementById('settingEmail').value,
+                    whatsapp: document.getElementById('settingWhatsapp').value,
+                    available: document.getElementById('settingAvailable').checked
+                };
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify(updated));
+                alert('Paramètres enregistrés avec succès.');
+            });
+        }
+
+        // Cover file upload handler
+        const coverFileInput = document.getElementById('projectCoverFile');
+        if (coverFileInput) {
+            coverFileInput.addEventListener('change', (ev) => {
+                const file = ev.target.files && ev.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    if (typeof reader.result === 'string') {
+                        document.getElementById('projectCoverImage').value = reader.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
         // ============ PROJECTS CRUD ============
         const PROJECTS_KEY = 'adminProjects';
 
@@ -1420,12 +1516,12 @@
         function initializeProjects() {
             if (!localStorage.getItem(PROJECTS_KEY)) {
                 const defaultProjects = [
-                    { id: 1, title: 'KOYA', description: 'Application Solana DApp avec interface utilisateur intuitives', tech: ['Solana', 'React', 'Web3'], github: 'https://github.com/MikeAlladoum/koya', live: '', featured: true, archived: false },
-                    { id: 2, title: 'Sentinel Liquidation', description: 'Protocole DeFi de liquidation automatisée', tech: ['Solidity', 'DeFi', 'Web3.js'], github: 'https://github.com/MikeAlladoum/sentinel-liquidation', live: '', featured: true, archived: false },
-                    { id: 3, title: 'WalletConnect DApp', description: 'Application multi-chain avec WalletConnect', tech: ['React', 'WalletConnect', 'Ethers.js'], github: 'https://github.com/MikeAlladoum/walletconnect-dapp', live: '', featured: false, archived: false },
-                    { id: 4, title: 'DAPP Enchères', description: 'Plateforme décentralisée Ethereum', tech: ['Solidity', 'Smart Contracts', 'Next.js'], github: 'https://github.com/MikeAlladoum/dapp-encheres', live: '', featured: false, archived: false },
-                    { id: 5, title: 'Sales Analytics', description: 'Système d\'analyse de données de vente', tech: ['Python', 'Analytics', 'Data'], github: 'https://github.com/MikeAlladoum/sales-analytics', live: '', featured: false, archived: false },
-                    { id: 6, title: 'Temperature System', description: 'Système de monitoring IoT avec alertes', tech: ['Node.js', 'IoT', 'Real-time'], github: 'https://github.com/MikeAlladoum/temperature-system', live: '', featured: false, archived: false }
+                    { id: 1, title: 'Smart Contract Auditor', description: 'Analyse statique et détection de vulnérabilités pour contrats Solidity avec génération de rapports.', tech: ['Solidity', 'Hardhat', 'TypeScript', 'Next.js'], stack: ['Solidity', 'Hardhat', 'TypeScript', 'Next.js'], github: 'https://github.com/MikeAlladoum', live: 'https://smart-contract-auditor.demo', coverImage: '/assets/projects/smart-contract-auditor.svg', featured: true, archived: false },
+                    { id: 2, title: 'DeFi Yield Optimizer', description: 'Stratégies automatisées de rendement multi-protocoles avec simulation de risque.', tech: ['Solidity', 'Ethers.js', 'React', 'Tailwind'], stack: ['Solidity', 'Ethers.js', 'React', 'Tailwind'], github: 'https://github.com/MikeAlladoum', live: 'https://defi-yield-optimizer.demo', coverImage: '/assets/projects/defi-yield-optimizer.svg', featured: true, archived: false },
+                    { id: 3, title: 'On-Chain Governance Hub', description: 'Portail de gouvernance DAO avec vote pondéré et exécution timelock.', tech: ['Solidity', 'OpenZeppelin', 'Next.js', 'GraphQL'], stack: ['Solidity', 'OpenZeppelin', 'Next.js', 'GraphQL'], github: 'https://github.com/MikeAlladoum', live: 'https://governance-hub.demo', coverImage: '/assets/projects/governance-hub.svg', featured: true, archived: false },
+                    { id: 4, title: 'Web3 Auth SDK', description: 'Kit d’authentification par signature wallet et gestion de sessions sécurisées.', tech: ['TypeScript', 'Node.js', 'SIWE', 'JWT'], stack: ['TypeScript', 'Node.js', 'SIWE', 'JWT'], github: 'https://github.com/MikeAlladoum', live: 'https://web3-auth-sdk.demo', coverImage: '/assets/projects/web3-auth-sdk.svg', featured: false, archived: false },
+                    { id: 5, title: 'Tokenomics Simulator', description: 'Modélisation d’émission, vesting et pression de liquidité pour protocoles Web3.', tech: ['Python', 'FastAPI', 'React', 'Chart.js'], stack: ['Python', 'FastAPI', 'React', 'Chart.js'], github: 'https://github.com/MikeAlladoum', live: 'https://tokenomics-simulator.demo', coverImage: '/assets/projects/tokenomics-simulator.svg', featured: false, archived: false },
+                    { id: 6, title: 'Cross-Chain Bridge Monitor', description: 'Observabilité temps réel des transactions cross-chain et alertes d’anomalies.', tech: ['Node.js', 'PostgreSQL', 'WebSockets', 'Docker'], stack: ['Node.js', 'PostgreSQL', 'WebSockets', 'Docker'], github: 'https://github.com/MikeAlladoum', live: 'https://bridge-monitor.demo', coverImage: '/assets/projects/bridge-monitor.svg', featured: false, archived: false }
                 ];
                 localStorage.setItem(PROJECTS_KEY, JSON.stringify(defaultProjects));
             }
@@ -1437,6 +1533,7 @@
 
         function saveProjects(projects) {
             localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+            localStorage.setItem('projects', JSON.stringify(projects));
             renderProjects();
         }
 
@@ -1449,27 +1546,29 @@
                 return;
             }
 
-            tbody.innerHTML = projects.map(p => `
+            tbody.innerHTML = projects.map(p => {
+                const techList = Array.isArray(p.tech) ? p.tech : (Array.isArray(p.stack) ? p.stack : []);
+                return `
                 <tr>
                     <td><strong>${p.title}</strong></td>
-                    <td><small>${p.tech.slice(0, 2).join(', ')}</small></td>
+                    <td><small>${techList.slice(0, 2).join(', ')}</small></td>
                     <td><small>${p.archived ? 'Archivé' : 'Actif'}</small></td>
                     <td>${p.featured ? '<i class="fas fa-star" style="color: var(--primary-pink);"></i>' : '-'}</td>
                     <td>
                         <div class="project-actions">
-                            <button class="btn-small btn-small-cyan" onclick="editProject(${p.id})">
+                            <button class="btn-small btn-small-cyan" onclick="editProject('${p.id}')">
                                 <i class="fas fa-edit"></i> Edit
                             </button>
-                            <button class="btn-small btn-small-cyan" onclick="toggleFeatured(${p.id})" title="${p.featured ? 'Retirer' : 'À la une'}">
+                            <button class="btn-small btn-small-cyan" onclick="toggleFeatured('${p.id}')" title="${p.featured ? 'Retirer' : 'À la une'}">
                                 <i class="fas fa-${p.featured ? 'times' : 'star'}"></i>
                             </button>
-                            <button class="btn-small btn-small-delete" onclick="deleteProject(${p.id})">
+                            <button class="btn-small btn-small-delete" onclick="deleteProject('${p.id}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
                     </td>
                 </tr>
-            `).join('');
+            `}).join('');
         }
 
         let currentProjectId = null;
@@ -1480,17 +1579,19 @@
             
             if (projectId) {
                 const projects = getProjects();
-                const project = projects.find(p => p.id === projectId);
+                const project = projects.find(p => String(p.id) === String(projectId));
                 if (project) {
-                    currentProjectId = projectId;
+                    currentProjectId = project.id;
                     title.textContent = 'Éditer Projet';
+                    const techList = Array.isArray(project.tech) ? project.tech : (Array.isArray(project.stack) ? project.stack : []);
                     document.getElementById('projectTitle').value = project.title;
                     document.getElementById('projectDescription').value = project.description;
-                    document.getElementById('projectTech').value = project.tech.join(', ');
+                    document.getElementById('projectTech').value = techList.join(', ');
+                    document.getElementById('projectCoverImage').value = project.coverImage || '';
                     document.getElementById('projectGithub').value = project.github || '';
-                    document.getElementById('projectLive').value = project.live || '';
+                    document.getElementById('projectLive').value = project.live || project.demo || '';
                     document.getElementById('projectFeatured').checked = project.featured;
-                    document.getElementById('projectArchived').checked = project.archived;
+                    document.getElementById('projectArchived').checked = !!project.archived;
                 }
             } else {
                 currentProjectId = null;
@@ -1508,24 +1609,28 @@
         document.getElementById('projectForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const projects = getProjects();
+            const techArr = document.getElementById('projectTech').value.split(',').map(t => t.trim()).filter(Boolean);
             
             const projectData = {
                 title: document.getElementById('projectTitle').value,
                 description: document.getElementById('projectDescription').value,
-                tech: document.getElementById('projectTech').value.split(',').map(t => t.trim()),
+                tech: techArr,
+                stack: techArr,
+                coverImage: document.getElementById('projectCoverImage').value,
                 github: document.getElementById('projectGithub').value,
                 live: document.getElementById('projectLive').value,
+                demo: document.getElementById('projectLive').value,
                 featured: document.getElementById('projectFeatured').checked,
                 archived: document.getElementById('projectArchived').checked
             };
 
             if (currentProjectId) {
-                const idx = projects.findIndex(p => p.id === currentProjectId);
+                const idx = projects.findIndex(p => String(p.id) === String(currentProjectId));
                 if (idx !== -1) {
                     projects[idx] = { ...projects[idx], ...projectData };
                 }
             } else {
-                projectData.id = Math.max(0, ...projects.map(p => p.id)) + 1;
+                projectData.id = 'proj-' + Date.now();
                 projects.push(projectData);
             }
 
@@ -1539,14 +1644,14 @@
 
         function deleteProject(id) {
             if (confirm('Confirmer la suppression?')) {
-                const projects = getProjects().filter(p => p.id !== id);
+                const projects = getProjects().filter(p => String(p.id) !== String(id));
                 saveProjects(projects);
             }
         }
 
         function toggleFeatured(id) {
             const projects = getProjects();
-            const project = projects.find(p => p.id === id);
+            const project = projects.find(p => String(p.id) === String(id));
             if (project) {
                 project.featured = !project.featured;
                 saveProjects(projects);
@@ -2270,7 +2375,7 @@
                 localStorage.removeItem(ANALYTICS_KEY);
                 initializeAnalytics();
                 renderAnalytics();
-                alert('✅ Statistiques réinitialisées!');
+                alert('[OK] Statistiques réinitialisées!');
             }
         });
 
@@ -2367,7 +2472,7 @@
         renderTestimonials();
         initializeAnalytics();
         renderAnalytics();
-        console.log('✅ Admin Dashboard CRUD + Analytics loaded!');
+        console.log('[OK] Admin Dashboard CRUD + Analytics loaded!');
     </script>
 
     <!-- Supabase Integration -->
@@ -2545,12 +2650,12 @@
         }
 
         // Status
-        console.log('✅ Supabase Integration Patches Applied');
+        console.log('[OK] Supabase Integration Patches Applied');
         
         // Attendre l'initialisation de Supabase
         setTimeout(async () => {
             if (USE_SUPABASE && supabaseReady) {
-                console.log('🔄 Syncing Supabase data...');
+                console.log(' Syncing Supabase data...');
                 
                 // Charger les données de Supabase
                 const [projects, certs, edu, cvs, testimonials, analytics] = await Promise.all([
@@ -2570,7 +2675,7 @@
                 if (testimonials.length > 0) localStorage.setItem('testimonials', JSON.stringify(testimonials));
                 if (Object.keys(analytics).length > 0) localStorage.setItem('analytics', JSON.stringify(analytics));
 
-                console.log('✅ Supabase Sync Complete');
+                console.log('[OK] Supabase Sync Complete');
                 
                 // Recharger les vues
                 renderProjects();

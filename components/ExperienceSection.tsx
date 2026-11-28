@@ -2,122 +2,87 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { experience } from '@/lib/data';
-import { SectionTitle, Card, GradientText } from './UI';
+import { usePortfolio } from '@/lib/portfolio-store';
+import { Card } from './UI';
 
 export const ExperienceSection: React.FC = () => {
-  const typeIcons = {
-    learning: '📚',
-    milestone: '🎯',
-    project: '🚀',
-    achievement: '🏆',
-  };
+  const { locale, experience } = usePortfolio();
 
-  const typeColors = {
-    learning: 'text-neo-accent-light',
-    milestone: 'text-neo-accent',
-    project: 'text-neo-accent-purple',
-    achievement: 'text-neo-accent-pink',
+  const frTranslations: Record<number, { title: string; description: string; date: string }> = {
+    1: {
+      title: 'Spécialisation Blockchain & Cryptographie',
+      description: 'Approfondissement des fondamentaux blockchain, consensus et sécurité cryptographique.',
+      date: 'Début 2023',
+    },
+    2: {
+      title: 'Premier Smart Contract Solidity',
+      description: 'Déploiement et vérification du premier contrat intelligent sur testnet Ethereum.',
+      date: 'Mi 2023',
+    },
+    3: {
+      title: 'Développement DApp WalletConnect',
+      description: 'Création d’une application de connexion multi-portefeuilles sécurisée.',
+      date: 'Fin 2023',
+    },
+    4: {
+      title: 'Plateforme DApp Enchères',
+      description: 'Lancement d’une plateforme d’enchères décentralisée avec suite complète de contrats.',
+      date: 'T1 2024',
+    },
+    5: {
+      title: 'Hackathon Dev3PACK — KOYA (Solana)',
+      description: 'Conception de l’application de transactions Solana KOYA.',
+      date: 'T2 2024',
+    },
+    6: {
+      title: 'Sentinel Liquidation (DeFi)',
+      description: 'Développement d’un moteur d’analyse et de surveillance des risques de liquidation DeFi.',
+      date: 'Actuel',
+    },
   };
 
   return (
-    <section id="experience" className="py-20 relative">
-      <div className="container mx-auto px-4">
-        <SectionTitle
-          title="Experience & Timeline"
-          subtitle="My journey into blockchain and Web3"
-        />
+    <section id="experience" className="py-10">
+      <div className="max-w-[1296px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-editorial-accent dark:text-editorial-mint mb-1">
+            {locale === 'fr' ? 'CHRONOLOGIE TECHNIQUE' : 'ENGINEERING TIMELINE'}
+          </p>
+          <h3 className="text-[22px] font-bold text-editorial-ink dark:text-editorial-bg">
+            {locale === 'fr' ? 'Étapes clés & réalisations' : 'Key milestones & achievements'}
+          </h3>
+        </div>
 
-        <div className="max-w-4xl mx-auto">
-          {/* Timeline */}
-          <div className="relative">
-            {/* Center line */}
-            <motion.div
-              className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-neo-accent via-neo-accent-purple to-neo-accent-pink"
-              scaleY={0}
-              animate={{ scaleY: 1 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              style={{ originY: 0 }}
-            />
-
-            {/* Timeline items */}
-            <div className="space-y-8 relative z-10">
-              {experience.map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  className={`flex gap-6 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  {/* Left/Right content */}
-                  <div className="w-1/2 hidden lg:block">
-                    {index % 2 === 0 && (
-                      <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                        className="text-right"
-                      >
-                        <Card variant="glass">
-                          <h3 className="font-bold text-neo-accent-light mb-2">{item.title}</h3>
-                          <p className="text-sm text-neo-text-light mb-2">{item.description}</p>
-                          <p className="text-xs text-neo-accent">{item.date}</p>
-                        </Card>
-                      </motion.div>
-                    )}
-                  </div>
-
-                  {/* Center dot/marker */}
-                  <motion.div
-                    className="w-0 flex justify-center"
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    transition={{ delay: index * 0.1 + 0.3 }}
-                  >
-                    <div
-                      className={`w-12 h-12 rounded-full flex items-center justify-center text-lg border-4 border-neo-dark ${
-                        index % 2 === 0
-                          ? 'bg-gradient-to-r from-neo-accent-light to-neo-accent'
-                          : 'bg-gradient-to-r from-neo-accent-purple to-neo-accent'
-                      }`}
-                    >
-                      {typeIcons[item.type as keyof typeof typeIcons]}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {experience.map((item, index) => {
+            const localized = locale === 'fr' ? frTranslations[item.id] : null;
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3, delay: index * 0.05 }}
+              >
+                <Card className="h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-editorial-accent dark:text-editorial-mint mb-2">
+                      <span>{localized ? localized.date : item.date}</span>
+                      <span className="text-editorial-muted dark:text-editorial-muted-dark">
+                        0{item.id}
+                      </span>
                     </div>
-                  </motion.div>
-
-                  {/* Right/Left content */}
-                  <div className="w-1/2">
-                    <motion.div
-                      initial={{ opacity: 0, x: 30 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                    >
-                      {/* Mobile version */}
-                      <div className="lg:hidden">
-                        <Card variant="glass">
-                          <h3 className="font-bold text-neo-accent-light mb-2">{item.title}</h3>
-                          <p className="text-sm text-neo-text-light mb-2">{item.description}</p>
-                          <p className="text-xs text-neo-accent">{item.date}</p>
-                        </Card>
-                      </div>
-
-                      {/* Desktop version */}
-                      <div className="hidden lg:block">
-                        {index % 2 !== 0 && (
-                          <Card variant="glass">
-                            <h3 className="font-bold text-neo-accent-light mb-2">{item.title}</h3>
-                            <p className="text-sm text-neo-text-light mb-2">{item.description}</p>
-                            <p className="text-xs text-neo-accent">{item.date}</p>
-                          </Card>
-                        )}
-                      </div>
-                    </motion.div>
+                    <h4 className="text-[15px] font-bold text-editorial-ink dark:text-editorial-bg mb-1.5">
+                      {localized ? localized.title : item.title}
+                    </h4>
+                    <p className="text-[12px] text-editorial-muted dark:text-editorial-muted-dark leading-relaxed">
+                      {localized ? localized.description : item.description}
+                    </p>
                   </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

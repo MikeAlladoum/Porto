@@ -16,21 +16,21 @@ async function initSupabaseIntegration() {
     try {
         // Attendre que supabaseAPI soit disponible
         if (typeof window.supabaseAPI === 'undefined') {
-            console.warn('⚠️ Supabase API pas disponible, utilisation de localStorage');
+            console.warn('[WARN] Supabase API pas disponible, utilisation de localStorage');
             USE_SUPABASE = false;
             return false;
         }
 
         // Initialiser le client Supabase
         if (!window.supabaseAPI.init()) {
-            console.warn('⚠️ Supabase init échoué, utilisation de localStorage');
+            console.warn('[WARN] Supabase init échoué, utilisation de localStorage');
             USE_SUPABASE = false;
             return false;
         }
 
         USE_SUPABASE = true;
         supabaseReady = true;
-        console.log('✅ Supabase Integration Active');
+        console.log('[OK] Supabase Integration Active');
         return true;
     } catch (error) {
         console.error('Erreur Supabase init:', error);
@@ -256,8 +256,8 @@ async function saveAnalyticsData(analytics) {
 }
 
 // Status
-console.log('✅ Supabase Integration Layer Loaded');
-console.log('📌 Initializing Supabase...');
+console.log('[OK] Supabase Integration Layer Loaded');
+console.log(' Initializing Supabase...');
 
 // Initialize when ready
 window.addEventListener('load', async () => {

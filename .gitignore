@@ -36,3 +36,5 @@ build
 # OS
 .DS_Store
 Thumbs.db
+data/admin-credentials.json
+
