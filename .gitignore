@@ -38,3 +38,4 @@ build
 Thumbs.db
 data/admin-credentials.json
 
+.vercel
